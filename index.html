@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Premium Calendar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <div class="calendar-card glass">
+            <header class="calendar-header">
+                <div class="current-date">
+                    <h1 id="month-year">March 2026</h1>
+                    <p id="full-date">Thursday, March 12, 2026</p>
+                </div>
+                <div class="calendar-controls">
+                    <div class="view-switch">
+                        <button class="view-btn active" data-view="1">1ヶ月</button>
+                        <button class="view-btn" data-view="4">4ヶ月</button>
+                        <button class="view-btn" data-view="12">1年</button>
+                    </div>
+                    <div class="nav-buttons">
+                        <button id="prev-btn" class="nav-btn" aria-label="前へ">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button id="today-btn" class="nav-btn today-text">今日/年</button>
+                        <button id="next-btn" class="nav-btn" aria-label="次へ">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div id="calendar-grid-container" class="calendar-view-1">
+                <!-- Multi-month grids will be here -->
+            </div>
+
+            <div id="year-picker" class="year-picker hidden glass-modal">
+                <!-- Year list -->
+            </div>
+        </div>
+
+        <div class="info-card glass">
+            <div class="clock-section">
+                <h2 id="clock-time">00:00:00</h2>
+                <p id="clock-date">2026年3月12日</p>
+                <div class="time-signal-control">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="time-signal-toggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="ts-label">時報 (毎正時)</span>
+                    <button id="ts-settings-btn" class="icon-btn">⚙️</button>
+                    <button id="notif-btn" class="icon-btn" title="通知を許可">🔔</button>
+                </div>
+                <div id="ts-settings" class="settings-panel hidden">
+                    <div class="setting-item">
+                        <label>周波数 (Hz)</label>
+                        <input type="range" id="ts-freq" min="200" max="2000" value="880">
+                        <span id="ts-freq-val">880Hz</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>長さ (s)</label>
+                        <input type="range" id="ts-duration" min="0.1" max="2.0" step="0.1" value="0.5">
+                        <span id="ts-duration-val">0.5s</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>指定時間に鳴らす</label>
+                        <div class="ts-time-input-group">
+                            <input type="time" id="ts-new-time" value="00:00">
+                            <button id="ts-add-time-btn" class="nav-btn">+</button>
+                        </div>
+                        <div id="ts-time-list" class="ts-time-list">
+                            <!-- Timed signals will be listed here -->
+                        </div>
+                    </div>
+                    <button id="ts-test-btn" class="nav-btn">テスト再生</button>
+                </div>
+            </div>
+
+            <div class="tool-tabs">
+                <button class="tab-btn active" data-tab="timer">タイマー</button>
+                <button class="tab-btn" data-tab="stopwatch">ストップウォッチ</button>
+            </div>
+
+            <div id="timer-tab" class="tool-content active">
+                <div class="timer-section">
+                    <div class="timer-display">
+                        <span id="timer-time">03:00</span>
+                    </div>
+                    <div class="timer-controls">
+                        <input type="number" id="timer-min-input" placeholder="分" min="0" max="99" value="3">
+                        <input type="number" id="timer-sec-input" placeholder="秒" min="0" max="59" value="0">
+                        <button id="timer-start-btn" class="nav-btn">Start</button>
+                        <button id="timer-reset-btn" class="nav-btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stopwatch-tab" class="tool-content">
+                <div class="stopwatch-section">
+                    <div class="stopwatch-display">
+                        <span id="stopwatch-time">00:00.00</span>
+                    </div>
+                    <div class="stopwatch-controls">
+                        <button id="sw-start-btn" class="nav-btn">Start</button>
+                        <button id="sw-reset-btn" class="nav-btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="events-section">
+                <h3>予定</h3>
+                <div id="event-list" class="event-list">
+                    <!-- Events will be listed here -->
+                    <div class="no-events">
+                        <p>今日の予定はありません</p>
+                    </div>
+                </div>
+                <div class="add-event-form">
+                    <input type="time" id="event-time" value="12:00">
+                    <input type="text" id="event-input" placeholder="新しい予定を入力...">
+                    <button id="add-event-btn" class="nav-btn">+</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
